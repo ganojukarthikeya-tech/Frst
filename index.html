@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Good Morning Lucky</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: linear-gradient(to top, #87ceeb, #e0f6ff);
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+
+    /* Sun */
+    .sun {
+      position: absolute;
+      bottom: -150px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 140px;
+      height: 140px;
+      background: radial-gradient(circle, #fff176, #ff9800);
+      border-radius: 50%;
+      animation: rise 4s ease-out forwards;
+      box-shadow: 0 0 40px rgba(255, 152, 0, 0.8);
+    }
+
+    @keyframes rise {
+      to {
+        bottom: 60%;
+      }
+    }
+
+    /* Text */
+    .message {
+      position: absolute;
+      top: 20%;
+      width: 100%;
+      font-size: 3rem;
+      font-weight: bold;
+      color: #ff5722;
+      opacity: 0;
+      animation: flash 1.5s ease-in-out 4s forwards;
+    }
+
+    .hi {
+      position: absolute;
+      top: 32%;
+      width: 100%;
+      font-size: 2.5rem;
+      color: #4caf50;
+      opacity: 0;
+      animation: showHi 2s ease-in-out 6s forwards;
+    }
+
+    @keyframes flash {
+      0% { opacity: 0; }
+      50% { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    @keyframes showHi {
+      to { opacity: 1; }
+    }
+
+    /* Emoji */
+    .emoji {
+      position: absolute;
+      font-size: 2rem;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from {
+        transform: translateY(100vh);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="sun"></div>
+
+  <div class="message">🌞 Good Morning 🌞</div>
+  <div class="hi">😊 Hi Lucky! 😊</div>
+
+  <script>
+    const emojis = ["😊", "😄", "😁", "🙂"];
+
+    function createEmoji() {
+      const emoji = document.createElement("div");
+      emoji.className = "emoji";
+      emoji.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+      emoji.style.left = Math.random() * 100 + "vw";
+      emoji.style.animationDuration = 3 + Math.random() * 3 + "s";
+      document.body.appendChild(emoji);
+
+      setTimeout(() => {
+        emoji.remove();
+      }, 6000);
+    }
+
+    setInterval(createEmoji, 400);
+  </script>
+
+</body>
+  </html>
